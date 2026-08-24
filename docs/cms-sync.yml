@@ -1,0 +1,34 @@
+# Runs after every save in the admin panel (/admin).
+# The panel edits the JSON files in _data/ — this workflow regenerates
+# assets/js/data.js (what the site actually reads) and the single-page
+# preview file, then commits them. GitHub Pages redeploys automatically.
+name: Sync site data from admin panel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_data/**"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Regenerate data.js from the admin panel's JSON
+        run: python3 docs/generate-data.py
+
+      - name: Rebuild the single-page preview
+        run: python3 docs/build-single-page.py
+
+      - name: Commit the regenerated files
+        run: |
+          git config user.name "chapterbyemm-admin"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/js/data.js chapterbyemm-single-page.html
+          git diff --cached --quiet || git commit -m "Sync site data from admin panel"
+          git push

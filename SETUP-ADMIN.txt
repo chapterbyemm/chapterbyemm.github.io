@@ -1,0 +1,83 @@
+ChapterByEmm — admin panel setup (one time, ~10 minutes)
+=========================================================
+
+When done, the site has a real admin panel at:
+
+    https://chapterbyemm.github.io/admin/
+
+Log in with the chapterbyemm GitHub account, edit T-shirts, prices and
+site settings in plain forms, upload photos by clicking — every save goes
+live on the site within a minute or two. No coding, no file uploads, and
+nothing here depends on any AI tool.
+
+Everything is already built and in the repository. The ONLY missing piece
+is the login bridge — GitHub requires a tiny "doorman" service that checks
+you really are the account owner. Setting it up is clicking through two
+free websites:
+
+
+STEP 1 — Create a GitHub OAuth App (3 min)
+------------------------------------------
+1. Log in to github.com as chapterbyemm
+2. Go to: Settings -> Developer settings -> OAuth Apps -> New OAuth App
+3. Fill in:
+     Application name:        ChapterByEmm Admin
+     Homepage URL:            https://chapterbyemm.github.io
+     Authorization callback:  https://chapterbyemm-auth.workers.dev/callback
+       (placeholder for now — you will come back and correct it in Step 2e)
+4. Click "Register application"
+5. Click "Generate a new client secret"
+6. Keep this page open — you need the Client ID and the Client Secret
+   in Step 2. The secret is shown only once.
+
+
+STEP 2 — Deploy the login doorman on Cloudflare (5 min, free)
+-------------------------------------------------------------
+1. Create a free account at cloudflare.com (no card needed)
+2. Open this page:  https://github.com/sveltia/sveltia-cms-auth
+   and click the "Deploy to Cloudflare Workers" button in its README
+   (it is a standard, open-source authenticator that works with Decap CMS)
+3. Follow the prompts — Cloudflare copies the worker into your account
+   and deploys it. Note the worker URL it gives you, something like:
+       https://sveltia-cms-auth.YOURNAME.workers.dev
+4. In the Cloudflare dashboard open the worker -> Settings -> Variables
+   and add two secrets:
+       GITHUB_CLIENT_ID      = the Client ID from Step 1
+       GITHUB_CLIENT_SECRET  = the Client Secret from Step 1
+   and one plain variable:
+       ALLOWED_DOMAINS       = chapterbyemm.github.io
+5. Go back to the GitHub OAuth App page from Step 1 and fix the
+   callback URL to your real worker address:
+       https://sveltia-cms-auth.YOURNAME.workers.dev/callback
+   Save.
+
+
+STEP 3 — Tell the admin panel where the doorman lives (1 min)
+-------------------------------------------------------------
+1. In the repository, open  admin/config.yml  (pencil icon to edit)
+2. Find the line:
+       base_url: AUTH_BASE_URL
+   and replace AUTH_BASE_URL with your worker URL:
+       base_url: https://sveltia-cms-auth.YOURNAME.workers.dev
+3. Commit changes.
+
+
+DONE — try it
+-------------
+Open https://chapterbyemm.github.io/admin/ , click "Login with GitHub",
+approve, and you are in. Two sections:
+
+  Shop           add / edit / delete T-shirts, change prices, set sales,
+                 upload photos (first photo = the main shop photo)
+  Site Settings  announcement bar, free-delivery amount, email,
+                 WhatsApp number, social links
+
+Every save creates a commit in the repository, and an automatic action
+(already installed at .github/workflows/cms-sync.yml) rebuilds the site
+files. Changes appear on the live site in about a minute.
+
+Who can log in? Only GitHub accounts with write access to this
+repository — i.e. the owner. Customers cannot get in.
+
+If anything ever goes wrong: every save is a commit, so open the
+repository's Commits list and click "Revert" on the bad one.

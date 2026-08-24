@@ -1,0 +1,39 @@
+ChapterByEmm — FRESH REPO SETUP
+===============================
+
+STEP 1 — Delete the old repo
+  Old repo -> Settings -> scroll to the bottom -> "Delete this repository"
+  (type the repo name to confirm)
+
+STEP 2 — Create the new one. THE NAME MUST BE EXACT:
+  github.com -> New repository
+  Name:  chapterbyemm.github.io     <-- exactly this, it IS your site URL
+  Public. Do NOT tick "Add a README".
+  -> Create repository
+
+STEP 3 — Upload everything in ONE go
+  On the new empty repo page click the "uploading an existing file" link.
+  Open this unzipped folder on your computer, select ALL of it
+  (Ctrl+A / Cmd+A), and drag the whole selection onto the page at once.
+  Folders come with it — do not upload files one by one.
+  Commit changes. Done — no deletions needed afterwards, this zip is
+  already the clean final state.
+
+STEP 4 — One hidden file to add by hand
+  The .github folder is invisible on most computers, so it usually does
+  not come along in the drag. Add it manually (1 minute):
+    repo -> Add file -> Create new file
+    In the name box type exactly:  .github/workflows/cms-sync.yml
+    Paste in the contents of  docs/cms-sync.yml  (a visible copy is
+    included in this zip for exactly this purpose)
+    Commit.
+
+STEP 5 — Check it is live
+  Wait 2-3 minutes, then open https://chapterbyemm.github.io in a
+  private/incognito window. If it 404s: Settings -> Pages -> make sure
+  Source is "Deploy from a branch", branch "main", folder "/ (root)".
+
+THEN
+  - Admin panel: finish SETUP-ADMIN.txt (you were mid-way: the OAuth app
+    you already created still works — nothing about it changes)
+  - Ask Claude to "check" and the live site gets verified file-by-file.
