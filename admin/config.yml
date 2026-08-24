@@ -1,0 +1,132 @@
+# Decap CMS configuration for the ChapterByEmm admin panel.
+#
+# IMPORTANT — one-time setup before first login:
+# replace AUTH_BASE_URL below with your auth worker URL (see SETUP-ADMIN.txt
+# in the repository root for the 10-minute, click-by-click instructions).
+
+backend:
+  name: github
+  repo: chapterbyemm/chapterbyemm.github.io
+  branch: main
+  base_url: AUTH_BASE_URL          # e.g. https://chapterbyemm-auth.YOURNAME.workers.dev
+  commit_messages:
+    create: "Admin: add {{slug}}"
+    update: "Admin: update {{slug}}"
+    delete: "Admin: delete {{slug}}"
+    uploadMedia: "Admin: upload {{path}}"
+    deleteMedia: "Admin: delete {{path}}"
+
+# where photos uploaded in the panel are stored
+media_folder: "assets/img/products"
+public_folder: "assets/img/products"
+
+site_url: "https://chapterbyemm.github.io"
+logo_url: "https://chapterbyemm.github.io/assets/img/site/logo.png"
+
+collections:
+  - name: "shop"
+    label: "Shop"
+    files:
+      - name: "products"
+        label: "T-Shirts"
+        file: "_data/products.json"
+        description: "Add, edit, or remove the T-shirts shown in the shop."
+        fields:
+          - label: "T-Shirts"
+            name: "products"
+            widget: "list"
+            summary: "{{fields.name}} — Rs. {{fields.price}}"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - label: "Link id"
+                name: "id"
+                widget: "string"
+                hint: "Lowercase with hyphens, e.g. soft-heart-tee. Never change it after launch — it is the product's web address."
+                pattern: ["^[a-z0-9-]+$", "Lowercase letters, numbers and hyphens only"]
+              - { label: "Price (Rs.)", name: "price", widget: "number", value_type: "int", min: 0 }
+              - label: "Was-price (for a sale)"
+                name: "compareAt"
+                widget: "number"
+                value_type: "int"
+                required: false
+                hint: "Leave empty for no sale. Set it to the old price to show a strike-through."
+              - label: "Badge"
+                name: "badge"
+                widget: "select"
+                options: ["New", "Best Seller", "Limited"]
+                required: false
+                hint: "Leave empty for no badge."
+              - label: "Photos"
+                name: "images"
+                widget: "list"
+                summary: "photo"
+                hint: "The first photo is the main one shown in the shop."
+                field: { label: "Photo", name: "image", widget: "image" }
+              - label: "Collections"
+                name: "categories"
+                widget: "select"
+                multiple: true
+                options:
+                  - { label: "New Arrivals", value: "new-chapters" }
+                  - { label: "Everyday", value: "everyday" }
+                  - { label: "Mama Collection", value: "mama" }
+                  - { label: "Inspirational", value: "inspired" }
+                  - { label: "Bold & Statement", value: "bold" }
+                  - { label: "Limited Drops", value: "limited" }
+                  - { label: "Custom T-Shirts", value: "custom" }
+              - label: "Colour"
+                name: "colors"
+                widget: "select"
+                multiple: true
+                options:
+                  - { label: "Powder Blue", value: "powder" }
+                  - { label: "Terracotta", value: "terracotta" }
+                  - { label: "Kelly Green", value: "kelly" }
+                  - { label: "Washed Black", value: "charcoal" }
+                  - { label: "Cream", value: "cream" }
+                  - { label: "Soft Sand", value: "sand" }
+                  - { label: "Deep Navy", value: "navy" }
+                  - { label: "White", value: "white" }
+              - label: "Sizes available"
+                name: "sizes"
+                widget: "select"
+                multiple: true
+                options: ["XS", "S", "M", "L", "XL", "XXL"]
+              - label: "Sold-out sizes"
+                name: "soldOut"
+                widget: "select"
+                multiple: true
+                required: false
+                options: ["XS", "S", "M", "L", "XL", "XXL"]
+                hint: "These show crossed out on the product page."
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Fabric", name: "fabric", widget: "string" }
+              - { label: "Fit", name: "fit", widget: "string" }
+              - { label: "Care", name: "care", widget: "string" }
+              - { label: "Rating shown", name: "rating", widget: "number", value_type: "float", min: 0, max: 5, default: 5 }
+              - { label: "Review count shown", name: "reviewCount", widget: "number", value_type: "int", min: 0, default: 0 }
+
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - name: "site"
+        label: "Site Settings"
+        file: "_data/site.json"
+        description: "The announcement bar, contact details and social links."
+        fields:
+          - { label: "Announcement bar text", name: "announcement", widget: "string" }
+          - label: "Free delivery over (Rs.)"
+            name: "freeShippingThreshold"
+            widget: "number"
+            value_type: "int"
+            hint: "Keep this in step with the announcement bar text — this number is what the cart actually uses."
+          - { label: "Email", name: "email", widget: "string" }
+          - label: "WhatsApp number (digits only, with country code)"
+            name: "whatsapp"
+            widget: "string"
+            pattern: ["^[0-9]{10,15}$", "Digits only, e.g. 923001234567"]
+          - { label: "WhatsApp number as shown on the site", name: "whatsappDisplay", widget: "string" }
+          - { label: "City", name: "location", widget: "string" }
+          - { label: "Instagram URL", name: "instagram", widget: "string" }
+          - { label: "Facebook URL", name: "facebook", widget: "string" }
+          - { label: "Etsy shop URL", name: "etsy", widget: "string" }

@@ -1,0 +1,139 @@
+{
+  "products": [
+    {
+      "id": "stress-never-heard-of-her-tee",
+      "name": "Stress? Never Heard of Her Tee",
+      "price": 2400,
+      "compareAt": null,
+      "categories": [
+        "new-chapters",
+        "bold"
+      ],
+      "images": [
+        "assets/img/products/stress-never-heard-1.jpg",
+        "assets/img/products/stress-never-heard-2.jpg",
+        "assets/img/products/stress-never-heard-3.jpg"
+      ],
+      "colors": [
+        "powder"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "soldOut": [],
+      "badge": "New",
+      "description": "An unbothered little cat and a very big mood, printed on a soft powder-blue oversized tee. The one people stop you about.",
+      "fabric": "[EDIT] Add your exact fabric composition and GSM here — e.g. 100% cotton, 200 gsm.",
+      "fit": "Oversized fit with a dropped shoulder and wide sleeve, styled here tucked at the front. [EDIT] Confirm true-to-size guidance once you have customer feedback.",
+      "care": "[EDIT] Add your confirmed wash and care instructions here.",
+      "rating": 4.9,
+      "reviewCount": 41
+    },
+    {
+      "id": "im-doing-my-best-tee",
+      "name": "I'm Doing My Best Tee",
+      "price": 2400,
+      "compareAt": null,
+      "categories": [
+        "new-chapters",
+        "inspired"
+      ],
+      "images": [
+        "assets/img/products/doing-my-best-1.jpg",
+        "assets/img/products/doing-my-best-2.jpg",
+        "assets/img/products/doing-my-best-3.jpg"
+      ],
+      "colors": [
+        "terracotta"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "soldOut": [],
+      "badge": "New",
+      "description": "A retro tulip square in butter and cream on warm terracotta — a quiet, generous permission slip for the days that ask a lot of you.",
+      "fabric": "[EDIT] Add your exact fabric composition and GSM here.",
+      "fit": "Relaxed oversized fit with a straight body and short dropped sleeve. [EDIT] Confirm true-to-size guidance.",
+      "care": "[EDIT] Add your confirmed wash and care instructions here.",
+      "rating": 5.0,
+      "reviewCount": 33
+    },
+    {
+      "id": "keep-showing-up-tee",
+      "name": "Keep Showing Up Tee",
+      "price": 2600,
+      "compareAt": null,
+      "categories": [
+        "new-chapters",
+        "inspired",
+        "bold"
+      ],
+      "images": [
+        "assets/img/products/keep-showing-up-1.jpg",
+        "assets/img/products/keep-showing-up-2.jpg"
+      ],
+      "colors": [
+        "charcoal"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "soldOut": [],
+      "badge": "New",
+      "description": "Ornate cream lettering on a washed black blank — the most-worn thing in the studio. Reads as smart with linen, easy with denim.",
+      "fabric": "[EDIT] Add your exact fabric composition and GSM here.",
+      "fit": "Relaxed oversized fit with a dropped shoulder, true to size for the look pictured. [EDIT] Confirm sizing guidance.",
+      "care": "[EDIT] Add your confirmed wash and care instructions here.",
+      "rating": 4.9,
+      "reviewCount": 27
+    },
+    {
+      "id": "calm-is-a-superpower-tee",
+      "name": "Calm Is a Superpower Tee",
+      "price": 2200,
+      "compareAt": null,
+      "categories": [
+        "new-chapters",
+        "inspired"
+      ],
+      "images": [
+        "assets/img/products/calm-superpower-1.jpg",
+        "assets/img/products/calm-superpower-2.jpg"
+      ],
+      "colors": [
+        "kelly"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "soldOut": [],
+      "badge": "New",
+      "description": "Hand-lettered script inside a ring of red and marigold florals, printed on true kelly green. The brightest thing in the collection, and the calmest sentiment.",
+      "fabric": "[EDIT] Add your exact fabric composition and GSM here.",
+      "fit": "Our most fitted cut — a classic straight fit with a set-in sleeve. [EDIT] Confirm true-to-size guidance.",
+      "care": "[EDIT] Add your confirmed wash and care instructions here.",
+      "rating": 4.8,
+      "reviewCount": 19
+    }
+  ]
+}
