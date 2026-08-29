@@ -1357,7 +1357,7 @@ legend { font-family: var(--font-display); font-size: var(--step-1); margin-bott
   .section-head { flex-direction: column; align-items: flex-start; }
   .hero-cta { gap: 0.6rem; }
   .hero-cta .btn { flex: 1 1 auto; padding-inline: 1rem; font-size: 0.74rem; letter-spacing: 0.08em; }
-  .grid--3, .grid--4 { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .grid--3, .grid--4 { grid-template-columns: repeat(2, 1fr); }
   .mobile-nav-utility { gap: 1rem 1.5rem; }
 }
 
