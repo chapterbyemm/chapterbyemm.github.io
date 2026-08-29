@@ -94,6 +94,7 @@ function initShop() {
     color: "all",
     sort: param("sort") || "featured",
     q: param("q") || "",
+    sale: param("sale") === "1",
   };
 
   /* build the filter chips from COLLECTIONS */
@@ -140,6 +141,7 @@ function initShop() {
       const q = state.q.toLowerCase();
       list = list.filter((p) => (p.name + " " + p.description).toLowerCase().includes(q));
     }
+    if (state.sale) list = list.filter((p) => p.compareAt);
 
     const sorters = {
       "price-asc": (a, b) => a.price - b.price,
@@ -155,6 +157,8 @@ function initShop() {
       eagerFirst: true,
       emptyMessage: state.q
         ? `Nothing matched “${state.q}” — try a different word, or explore the full shop.`
+        : state.sale
+        ? "Nothing is on sale right now — check back soon, or explore the full shop."
         : col
         ? `New pieces for the ${col.name} collection are on the way. ${col.blurb}`
         : undefined,
@@ -172,7 +176,7 @@ function initShop() {
 
     const title = $("[data-shop-title]");
     const blurb = $("[data-shop-blurb]");
-    if (title) title.textContent = col ? col.name : "All T-Shirts";
+    if (title) title.textContent = state.sale ? "Sale" : col ? col.name : "All T-Shirts";
     if (blurb) blurb.textContent = col ? col.blurb : "Every ChapterByEmm design — printed to order and shipped across Pakistan.";
 
     /* keep the URL shareable */

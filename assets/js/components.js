@@ -6,9 +6,11 @@
 
 /* Main navigation — one place, applies site-wide */
 const NAV = [
-  { label: "Shop", href: "shop.html" },
-  { label: "Collections", href: "collections.html" },
-  { label: "Custom", href: "custom-designs.html" },
+  { label: "Shop by Category", href: "shop.html" },
+  { label: "New Arrivals", href: "shop.html?collection=new-chapters" },
+  { label: "Best Sellers", href: "shop.html?sort=rating" },
+  { label: "Sale", href: "shop.html?sale=1" },
+  { label: "Create Your Own", href: "custom-designs.html" },
 ];
 
 const ICONS = {
