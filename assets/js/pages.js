@@ -96,6 +96,9 @@ function initShop() {
     q: param("q") || "",
     sale: param("sale") === "1",
   };
+  /* opened from a menu item (New Arrivals / Best Sellers / Sale)?
+     then show a focused page: its own heading, no category chips */
+  const focusedView = state.sale || param("collection") || param("sort") === "rating";
 
   /* build the filter chips from COLLECTIONS */
   const chipWrap = $("[data-collection-chips]");
@@ -105,6 +108,11 @@ function initShop() {
       COLLECTIONS.map(
         (c) => `<button class="chip" type="button" data-filter-collection="${c.id}">${c.name}</button>`
       ).join("");
+    if (focusedView) chipWrap.style.display = "none";
+  }
+  if (focusedView) {
+    const clear = $("[data-clear-filters]");
+    if (clear) clear.style.display = "none";
   }
 
   const sizeWrap = $("[data-size-chips]");
@@ -176,8 +184,16 @@ function initShop() {
 
     const title = $("[data-shop-title]");
     const blurb = $("[data-shop-blurb]");
-    if (title) title.textContent = state.sale ? "Sale" : col ? col.name : "All T-Shirts";
-    if (blurb) blurb.textContent = col ? col.blurb : "Every ChapterByEmm design — printed to order and shipped across Pakistan.";
+    const bestSellers = state.sort === "rating" && !col && !state.sale;
+    if (title) title.textContent = state.sale ? "Sale" : bestSellers ? "Best Sellers" : col ? col.name : "All T-Shirts";
+    if (blurb)
+      blurb.textContent = state.sale
+        ? "Marked-down pieces while they last."
+        : bestSellers
+        ? "The designs our customers love most."
+        : col
+        ? col.blurb
+        : "Every ChapterByEmm design — printed to order and shipped across Pakistan.";
 
     /* keep the URL shareable */
     const url = new URL(location.href);
